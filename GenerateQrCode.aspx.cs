@@ -32,7 +32,6 @@ public partial class GenerateQrCode : System.Web.UI.Page
         HashSet<string> usedQRText = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         HashSet<string> usedQRValue = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 
-
         LoadExistingQRCodes(usedQRText, usedQRValue);
 
         List<QRData> qrList = new List<QRData>();
@@ -88,64 +87,6 @@ public partial class GenerateQrCode : System.Web.UI.Page
         Response.End();
     }
 
-    //private void ExportToExcel(List<QRData> qrList)
-    //{
-    //    ExcelPackage.LicenseContext = LicenseContext.NonCommercial;
-
-    //    using (ExcelPackage excel = new ExcelPackage())
-    //    {
-    //        var ws = excel.Workbook.Worksheets.Add("QRCodeMaster");
-
-    //        //ws.Cells[1, 1].Value = "SerialNo";
-    //        //ws.Cells[1, 2].Value = "QRText";
-    //        //ws.Cells[1, 3].Value = "QRValue";
-
-    //        //ws.Row(1).Style.Font.Bold = true;
-
-    //        //int row = 2;
-
-    //        //foreach (var item in qrList)
-    //        //{
-    //        //    ws.Cells[row, 1].Value = item.SerialNo;
-    //        //    ws.Cells[row, 2].Value = item.QRText;
-    //        //    ws.Cells[row, 3].Value = item.QRValue;
-    //        //    row++;
-    //        //}
-
-
-    //        ws.Cells[1, 1].Value = "SerialNo";
-    //        ws.Cells[1, 2].Value = "QRText";
-    //        ws.Cells[1, 3].Value = "QRValue";
-
-    //        ws.Row(1).Style.Font.Bold = true;
-
-    //        int row = 2;
-
-    //        foreach (var item in qrList)
-    //        {
-    //            ws.Cells[row, 1].Value = item.SerialNo;
-    //            ws.Cells[row, 2].Value = item.QRText;
-    //            ws.Cells[row, 3].Value = item.QRValue;
-    //            row++;
-    //        }
-
-
-    //        ws.Cells.AutoFitColumns();
-
-    //        string fileName = "QRCodeMaster_" + DateTime.Now.ToString("yyyyMMddHHmmss") + ".xlsx";
-
-    //        Response.Clear();
-
-
-    //        Response.ContentType = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
-    //        Response.AddHeader("Content-Disposition", "attachment;filename=" + fileName);
-
-    //        Response.BinaryWrite(excel.GetAsByteArray());
-    //        Response.End();
-    //    }
-    //}
-
-
     private void ExportToExcel(List<QRData> qrList)
     {
         ExcelPackage.LicenseContext = LicenseContext.NonCommercial;
@@ -186,8 +127,6 @@ public partial class GenerateQrCode : System.Web.UI.Page
                 ws.Cells[row, 3].Value = item.QRValue;
                 row++;
             }
-
-
             ws.Cells.AutoFitColumns();
 
             string fileName = "QRCodeMaster_" + DateTime.Now.ToString("yyyyMMddHHmmss") + ".xlsx";
@@ -259,7 +198,6 @@ public partial class GenerateQrCode : System.Web.UI.Page
 
         return sb.ToString();
     }
-
 
     private string GenerateRandomHex(int length)
     {
